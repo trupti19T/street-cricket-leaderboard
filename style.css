@@ -1,0 +1,770 @@
+
+/* =====================================
+   1. GLOBAL SETTINGS
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #ffffff;
+    background: #020b18;
+    min-height: 100vh;
+}
+
+
+/* =====================================
+   2. STADIUM BACKGROUND
+===================================== */
+
+.stadium-page {
+    width: 100%;
+    min-height: 100vh;
+
+    background-image:
+        linear-gradient(
+            rgba(2, 9, 20, 0.25),
+            rgba(2, 9, 20, 0.30)
+        ),
+        url("./stadium.png");
+
+    background-position: center top;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+}
+
+
+/* =====================================
+   3. HEADER
+===================================== */
+
+.site-header {
+    width: min(1300px, 96%);
+    min-height: 165px;
+    margin: 0 auto;
+    padding: 15px 10px;
+
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+/* Left player */
+
+.header-player {
+    flex: 0 0 105px;
+    height: 125px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-player img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+
+    /* Turn black SVG into white */
+    filter: brightness(0) invert(1);
+}
+
+/* Heading */
+
+.header-title {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+}
+
+.header-title h1 {
+    white-space: nowrap;
+    font-size: clamp(1.5rem, 4.2vw, 4.2rem);
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: #ffffff;
+
+    text-shadow: 8px 4px 8px rgba(202, 7, 7, 0.5);
+}
+
+.header-title p {
+    margin-top: 10px;
+    color: #f5c34d;
+    font-size: clamp(0.7rem, 1.5vw, 1.15rem);
+    font-weight: 900;
+    letter-spacing: 5px;
+}
+
+/* Right ball */
+
+.header-ball {
+    flex: 0 0 clamp(40px, 9vw, 120px);
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-ball img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}
+
+
+/* =====================================
+   4. MAIN CONTENT
+===================================== */
+
+main {
+    width: min(1050px, 94%);
+    margin: 0 auto;
+    padding-bottom: 5px;
+}
+
+
+/* =====================================
+   5. WELCOME SECTION
+===================================== */
+
+.welcome-section {
+    width: 88%;
+    margin: 8px auto 22px;
+    padding: 23px 20px;
+
+    text-align: center;
+
+    background: rgba(2, 16, 30, 0.88);
+    border: 1px solid rgba(88, 155, 190, 0.28);
+    border-radius: 14px;
+
+    box-shadow:
+        0 10px 25px rgba(0,0,0,0.18),
+        inset 0 1px 0 rgba(255,255,255,0.04);
+}
+
+.welcome-section h2 {
+    font-size: clamp(1.1rem, 2.5vw, 1.65rem);
+    font-weight: 800;
+}
+
+.welcome-section p {
+    margin-top: 8px;
+    color: #f5c34d;
+    font-weight: 700;
+}
+
+
+/* =====================================
+   6. CONTENT PANELS
+===================================== */
+
+.content-panel {
+    width: 100%;
+    margin: 0 auto 18px;
+    padding: 15px;
+
+    background: rgba(2, 16, 30, 0.94);
+
+    border: 1px solid rgba(73, 145, 185, 0.48);
+    border-radius: 14px;
+
+    box-shadow:
+        0 8px 22px rgba(0,0,0,0.25),
+        inset 0 1px 0 rgba(255,255,255,0.04);
+}
+
+
+/* =====================================
+   7. SECTION HEADINGS
+===================================== */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.section-heading h2 {
+    font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+    font-style: italic;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+.heading-icon {
+    font-size: 34px;
+}
+
+.heading-line {
+    flex: 1;
+    height: 2px;
+
+    background: linear-gradient(
+        to right,
+        #c69a36,
+        rgba(198,154,54,0.05)
+    );
+}
+
+.match-heading-ball {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 30% 25%,
+            #ff7777,
+            #d20a1c 60%,
+            #79000b
+        );
+
+    border: 2px solid rgba(255,255,255,0.35);
+    position: relative;
+}
+
+.match-heading-ball::after {
+    content: "";
+    position: absolute;
+    width: 75%;
+    height: 2px;
+    left: 10%;
+    top: 50%;
+    background: white;
+    transform: rotate(-55deg);
+}
+
+
+/* =====================================
+   8. LEADERBOARD TABLE
+===================================== */
+
+.table-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 620px;
+    overflow: hidden;
+    border-radius: 9px;
+}
+
+thead {
+    background: #b90d19;
+}
+
+th {
+    padding: 13px 10px;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 800;
+    text-align: center;
+}
+
+td {
+    padding: 12px 10px;
+    text-align: center;
+    font-size: 0.93rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+tbody tr {
+    background: rgba(255,255,255,0.055);
+}
+
+tbody tr:nth-child(even) {
+    background: rgba(255,255,255,0.095);
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.favorite-team {
+    background: rgba(150, 20, 24, 0.85) !important;
+    color: #ffdc72;
+    font-weight: 800;
+}
+
+.no-data {
+    color: #b7c2ce;
+    font-style: italic;
+}
+
+
+/* =====================================
+   9. MATCH RESULTS
+===================================== */
+
+.match-results-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.match-card {
+    min-width: 0;
+    padding: 14px;
+
+    background: rgba(12, 35, 54, 0.94);
+    border: 1px solid rgba(80, 150, 190, 0.4);
+    border-radius: 10px;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.04),
+        0 4px 10px rgba(0,0,0,0.15);
+}
+
+.match-card h3 {
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+}
+
+.match-score {
+    margin: 5px 0;
+    font-size: 0.85rem;
+    color: #dce6ef;
+}
+
+.match-status {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 5px 10px;
+    border-radius: 20px;
+
+    background: #087b43;
+    color: #ffffff;
+
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+
+
+/* =====================================
+   10. FOOTER
+===================================== */
+
+.cricket-footer {
+    width: 100%;
+    min-height: 210px;
+    margin-top: auto;
+    padding: 10px 0 0;
+
+    display: grid;
+    grid-template-columns:
+        minmax(100px, 1fr)
+        140px
+        250px
+        minmax(180px, 260px)
+        140px
+        140px
+        minmax(100px, 1fr);
+
+    align-items: end;
+    gap: 3px;
+
+    background: #ffffff;
+    color: #050505;
+    overflow: hidden;
+}
+
+/* Crowd: image is taller than the cell is wide, pushed slightly past the
+   outer page edge, so the crowd touches the bottom + side of the page and
+   one person at the edge may be cut in half (looks smoother). */
+
+.footer-crowd {
+    --crowd-h: 200px;
+    --crowd-shift: calc(var(--crowd-h) * -0.12);
+
+    position: relative;
+    width: 100%;
+    height: var(--crowd-h);
+    overflow: hidden;
+    line-height: 0;
+}
+
+.footer-crowd img {
+    position: absolute;
+    bottom: 0;
+    display: block;
+    height: 100%;
+    width: auto;
+    max-width: none;
+    filter: brightness(0);
+}
+
+.footer-crowd-left img  { left: var(--crowd-shift); }
+.footer-crowd-right img { right: var(--crowd-shift); }
+
+/* Players */
+
+.footer-player {
+    height: 175px;
+    width: 100%;
+
+    display: flex;
+    align-items: end;
+    justify-content: center;
+}
+
+.footer-player img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+    filter: brightness(0);
+}
+
+/* Centre section */
+
+.footer-center {
+    height: 165px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+
+    text-align: center;
+    z-index: 3;
+}
+
+.footer-copy {
+    width: 100%;
+    background: #ffffff;
+}
+
+.footer-copy strong {
+    display: block;
+    white-space: nowrap;
+    font-size: clamp(0.9rem, 1.4vw, 1.25rem);
+    font-weight: 900;
+    font-style: italic;
+}
+
+.footer-copy small {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.8rem;
+}
+
+/* Bat and ball */
+
+.footer-ball-bat {
+    width: 190px;
+    height: 85px;
+}
+
+.footer-ball-bat img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: brightness(0);
+}
+
+
+/* ---------- Footer: laptop / medium screens ---------- */
+
+@media (max-width: 1500px) {
+
+    .cricket-footer {
+        grid-template-columns:
+            minmax(150px, 1fr)
+            115px
+            190px
+            minmax(160px, 220px)
+            115px
+            115px
+            minmax(150px, 1fr);
+    }
+
+    .footer-crowd {
+        --crowd-h: 175px;
+    }
+}
+
+/* ---------- Footer: tablet + phone ----------
+   Same single-row layout as the big screen, just scaled down with the
+   screen width. Each crowd is shown whole on its inner side; only a small
+   strip on the outer page edge bleeds off-screen. */
+
+@media (max-width: 1100px) {
+
+    .cricket-footer {
+        grid-template-columns:
+            minmax(0, 21fr)
+            minmax(0, 9fr)
+            minmax(0, 14fr)
+            minmax(0, 19fr)
+            minmax(0, 9fr)
+            minmax(0, 9fr)
+            minmax(0, 21fr);
+        min-height: 0;
+        gap: 2px;
+        padding-top: 6px;
+    }
+
+    /* crowds: height follows the width, so nothing is chopped */
+    .footer-crowd {
+        height: auto;
+    }
+
+    .footer-crowd img {
+        position: static;
+        width: 107%;
+        height: auto;
+    }
+
+    .footer-crowd-left img  { margin-left: -7%; }
+    .footer-crowd-right img { margin-left: 0; }
+
+    /* players */
+    .footer-player {
+        height: clamp(45px, 12vw, 125px);
+    }
+
+    /* centre text + bat and ball (stacked, like the big screen) */
+    .footer-center {
+        height: auto;
+        gap: 3px;
+        padding-bottom: 2px;
+    }
+
+    .footer-copy {
+        width: auto;
+        background: transparent;
+    }
+
+    .footer-copy strong {
+        font-size: max(9px, 1.6vw);
+    }
+
+    .footer-copy small {
+        margin-top: 2px;
+        font-size: max(7.5px, 1vw);
+        white-space: nowrap;
+    }
+
+    .footer-ball-bat {
+        width: auto;
+        height: clamp(28px, 7vw, 55px);
+    }
+
+    .footer-ball-bat img {
+        width: auto;
+        height: 100%;
+    }
+}
+
+
+/* =====================================
+   12. RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 700px) {
+
+    .site-header {
+        gap: 6px;
+        min-height: 110px;
+        padding: 10px 6px;
+    }
+
+    .header-player {
+        flex: 0 0 58px;
+        height: 75px;
+    }
+
+    .header-title h1 {
+        font-size: clamp(0.85rem, 3.7vw, 1.6rem);
+        letter-spacing: 0;
+    }
+
+    .header-title p {
+        font-size: 0.55rem;
+        letter-spacing: 1.5px;
+    }
+
+    .welcome-section {
+        width: 96%;
+        padding: 18px 10px;
+    }
+
+    .content-panel {
+        padding: 11px;
+    }
+
+    .match-results-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+@media (max-width: 380px) {
+
+    .header-player {
+        flex: 0 0 44px;
+        height: 60px;
+    }
+
+    .header-title h1 {
+        font-size: 0.82rem;
+    }
+
+    .header-title p {
+        font-size: 0.48rem;
+    }
+}
+
+
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+}
+
+.stadium-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+
+    background-image:
+        linear-gradient(
+            rgba(2, 9, 20, 0.25),
+            rgba(2, 9, 20, 0.30)
+        ),
+        url("./stadium.png");
+
+    background-position: center top;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+}
+
+main {
+    flex: 1;
+}
+
+
+/* =====================================
+   WELCOME POPUP
+===================================== */
+
+#welcomePopup {
+    width: min(90%, 440px);
+    max-width: 440px;
+    padding: 32px;
+    margin: auto;
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 18px;
+
+    background: #111820;
+    color: #ffffff;
+
+    text-align: center;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+}
+
+/* Darken the page behind the popup */
+
+#welcomePopup::backdrop {
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(5px);
+}
+
+/* Popup heading */
+
+#welcomePopup h2 {
+    margin-bottom: 24px;
+    color: #ffffff;
+    font-size: 24px;
+}
+
+/* Labels */
+
+#welcomePopup label {
+    display: block;
+    margin-bottom: 12px;
+    color: #dddddd;
+    font-size: 15px;
+}
+
+/* Input and dropdown */
+
+#welcomePopup input,
+#welcomePopup select {
+    width: 100%;
+    padding: 13px 14px;
+    margin-bottom: 20px;
+
+    border: 1px solid #52616b;
+    border-radius: 8px;
+
+    background: #202c36;
+    color: #ffffff;
+    font-size: 15px;
+}
+
+/* Buttons */
+
+#welcomePopup button {
+    padding: 12px 22px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #e53935;
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+#welcomePopup button:hover {
+    background: #c62828;
+}
+
+/* Mobile spacing */
+
+@media (max-width: 480px) {
+    #welcomePopup {
+        padding: 24px 20px;
+    }
+
+    #welcomePopup h2 {
+        font-size: 20px;
+    }
+}

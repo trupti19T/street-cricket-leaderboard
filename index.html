@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Street Cricket League | Points Table</title>
+
+    <link rel="stylesheet" href="style.css?v=4">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <div class="stadium-page">
+
+    
+
+<header class="site-header">
+
+    <div class="header-player">
+        <img src="./images/heading.svg" alt="Cricket player silhouette">
+    </div>
+
+    <div class="header-title">
+        <h1>STREET CRICKET LEAGUE</h1>
+        <p>TOURNAMENT POINTS TABLE</p>
+    </div>
+
+    <div class="header-ball">
+        <img src="./images/ball.svg?v=4" alt="Cricket ball">
+    </div>
+
+</header>
+
+
+
+        <main>
+
+            <!-- WELCOME MESSAGE -->
+            <section id="welcomeSection" class="welcome-section">
+
+                <h2 id="welcomeMessage">
+                    Welcome to the tournament!
+                </h2>
+
+                <p id="favoriteTeamMessage"></p>
+
+            </section>
+
+
+            <!-- LEADERBOARD -->
+            <section id="leaderboardSection" class="content-panel">
+
+                <div class="section-heading">
+                    <span class="heading-icon">🏆</span>
+                    <h2>LEADERBOARD</h2>
+                    <span class="heading-line"></span>
+                </div>
+
+                <div class="table-scroll">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>no.</th>
+                                <th>Team</th>
+                                <th>MP</th>
+                                <th>W</th>
+                                <th>L</th>
+                                <th>T</th>
+                                <th>PTS</th>
+                                <th>RD</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="pointsTableBody">
+                            <!-- JavaScript inserts team rows here -->
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- MATCH RESULTS -->
+            <section id="matchResultsSection" class="content-panel">
+
+                <div class="section-heading">
+                    <span class="match-heading-ball"></span>
+                    <h2>MATCH RESULTS</h2>
+                    <span class="heading-line"></span>
+                </div>
+
+                <div id="matchResultsContainer" class="match-results-container">
+                    <!-- JavaScript inserts match cards here -->
+                </div>
+
+            </section>
+
+        </main>
+
+
+       
+<footer class="cricket-footer">
+
+    <div class="footer-crowd footer-crowd-left">
+        <img src="./images/crowd.svg?v=4" alt="">
+    </div>
+
+    <div class="footer-player footer-batsman">
+        <img src="./images/batsman.svg" alt="Batsman">
+    </div>
+
+    <div class="footer-player footer-batsman-two">
+        <img src="./images/batsman1.svg?v=4" alt="Batsman">
+    </div>
+
+    <div class="footer-center">
+
+        <div class="footer-copy">
+            <strong>PLAY. COMPETE. WIN.</strong>
+            <small>Street Cricket League &copy; 2026</small>
+        </div>
+
+        <div class="footer-ball-bat">
+            <img src="./images/bat-ball.svg" alt="Cricket bat and ball">
+        </div>
+
+    </div>
+
+    <div class="footer-player footer-bowler">
+        <img src="./images/bowler.svg" alt="Bowler">
+    </div>
+
+    <div class="footer-player footer-bowler-two">
+        <img src="./images/bowler1.svg" alt="Bowler">
+    </div>
+
+    <div class="footer-crowd footer-crowd-right">
+        <img src="./images/crowd1.svg?v=4" alt="">
+    </div>
+
+</footer>
+
+
+    </div>
+
+
+    <!-- WELCOME POPUP -->
+    <dialog id="welcomePopup">
+
+        <h2>Welcome to Street Cricket League!</h2>
+
+        <form id="welcomeForm">
+
+            <div id="nicknameStep">
+
+                <label for="nickname">
+                    What should we call you?
+                </label>
+
+                <input
+                    type="text"
+                    id="nickname"
+                    placeholder="Enter your nickname"
+                    required
+                >
+
+                <button type="button" id="continueButton">
+                    Continue
+                </button>
+
+            </div>
+
+
+            <div id="favoriteTeamStep" hidden>
+
+                <label for="favoriteTeam">
+                    Choose your favourite team
+                </label>
+
+                <select id="favoriteTeam" required>
+                    <option value="">Select a team</option>
+                </select>
+
+                <button type="submit">
+                    Enter Tournament
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+</body>
+</html>

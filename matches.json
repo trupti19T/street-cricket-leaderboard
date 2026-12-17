@@ -1,0 +1,91 @@
+
+{
+  "teams": [
+    {
+      "id": "T1",
+      "name": "Thunder XI"
+    },
+    {
+      "id": "T2",
+      "name": "Royal Strikers"
+    },
+    {
+      "id": "T3",
+      "name": "City Blazers"
+    },
+    {
+      "id": "T4",
+      "name": "Night Riders"
+    },
+    {
+      "id": "T5",
+      "name": "Rising Stars"
+    }
+  ],
+  "matches": [
+    {
+      "id": 1,
+      "teamA": "T1",
+      "teamB": "T2",
+      "scoreA": 180,
+      "scoreB": 220
+    },
+    {
+      "id": 2,
+      "teamA": "T3",
+      "teamB": "T4",
+      "scoreA": 110,
+      "scoreB": 150
+    },
+    {
+      "id": 3,
+      "teamA": "T1",
+      "teamB": "T3",
+      "scoreA": 145,
+      "scoreB": 130
+    },
+    {
+      "id": 4,
+      "teamA": "T2",
+      "teamB": "T4",
+      "scoreA": 105,
+      "scoreB": 105
+    },
+    {
+      "id": 5,
+      "teamA": "T1",
+      "teamB": "T4",
+      "scoreA": 98,
+      "scoreB": 102
+    },
+    {
+      "id": 6,
+      "teamA": "T2",
+      "teamB": "T3",
+      "scoreA": 135,
+      "scoreB": 125
+    },
+    {
+      "id": 7,
+      "teamA": "T1",
+      "teamB": "T2",
+      "scoreA": 140,
+      "scoreB": 138
+    },
+    {
+      "id": 8,
+      "teamA": "T3",
+      "teamB": "T4",
+      "scoreA": 118,
+      "scoreB": 120
+    },
+    {
+      "id": 9,
+      "teamA": "T1",
+      "teamB": "T3",
+      "scoreA": "",
+      "scoreB": 125
+    }
+  ]
+
+}
